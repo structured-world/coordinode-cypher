@@ -66,7 +66,7 @@ rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
 cargo check --locked --no-default-features --target thumbv7em-none-eabihf
 npm run setup:wasm
 npm run check
-npm pack --dry-run
+npm run pack:editor
 ```
 
 `npm run setup:wasm` installs the CLI matching the web crate's `wasm-bindgen`
@@ -75,18 +75,28 @@ The native and web suites consume the same examples in `tests/dialect.tsv`.
 The parser generator is a separate development tool. Consumers compile the
 generated source against the pest runtime.
 
-## Rust releases
+## Rust and npm releases
 
-On main, CI checks the native parser, the alloc-only build and the web
-package. Release-plz prepares a pull request with the version, shared Cargo
-lockfile and changelog. Review the API changes and merge that PR to publish
-the tested merge commit to crates.io and create the corresponding GitHub
-release and `v` tag. To retry a failed publication, rerun the original job.
+The public Rust crate sets the version for both registries. The editor build
+reads the linked parser version from Cargo metadata and generates the npm
+manifest in `web/target/npm`. The root npm project is private. Run
+`npm run pack:editor` to create the distributable archive in `web/target`.
 
-The crates.io trusted publisher uses `release-plz.yml` and the GitHub
-environment `release` restricted to main. Only the publish job requests
-an OIDC identity. The release PR uses the repository's GitHub App so
-pull request checks run on the proposed version.
+On main, release-plz prepares a pull request with the version, shared Cargo
+lockfile and changelog. CI tests the native parser, the alloc-only build and
+a clean installation of the packed editor. Review the API changes in both
+packages before merging the release PR.
+
+After that merge, the workflow publishes the Rust crate to crates.io and
+creates the GitHub release and `v` tag. Once the tag points to the tested
+commit, it publishes the verified editor archive to npm at the same version.
+Both trusted publishers use `release-plz.yml` and the GitHub environment
+`release` restricted to main. Only the publication jobs request OIDC identities.
+
+The registries publish separately. If npm fails after the Rust release, rerun
+the failed npm job from the original run to reuse its archive. An existing npm
+version counts as complete only if the archive integrity matches. Investigate
+any mismatch before preparing a new release.
 
 ## License
 

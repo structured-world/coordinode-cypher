@@ -76,3 +76,49 @@ jobs:
           command: release
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+  publish-npm:
+    needs: [source, verify, publish]
+    if: needs.source.outputs.merged == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: editor
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Match the packed editor to the Rust release commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archives=(./*.tgz)
+          test "${#archives[@]}" -eq 1
+          version=$(tar -xOf "${archives[0]}" package/package.json |
+            jq -er 'select(.name == "@structured-world/coordinode-cypher") | .version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/v$version" --jq .sha)
+          test "$sha" = "$GITHUB_SHA"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish the verified editor with npm trusted publishing
+        shell: bash
+        run: |
+          archive="./structured-world-coordinode-cypher-$VERSION.tgz"
+          metadata="$RUNNER_TEMP/npm-version.json"
+          status=$(curl --silent --show-error --output "$metadata" --write-out '%{http_code}' \
+            "https://registry.npmjs.org/@structured-world%2fcoordinode-cypher/$VERSION")
+          case "$status" in
+            404) npm publish "$archive" --access public --provenance --ignore-scripts ;;
+            200)
+              integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+              jq -e --arg expected "$integrity" '.dist.integrity == $expected' "$metadata"
+              echo "The identical editor archive is already published."
+              ;;
+            *) echo "Unexpected npm registry response ($status)" >&2; exit 1 ;;
+          esac

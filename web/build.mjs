@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 
@@ -142,4 +142,36 @@ writeFileSync(
     "'),ch=>ch.charCodeAt(0))});\nexport const clauses=" +
     JSON.stringify(clauses) +
     ";\n",
+);
+
+// Package the version of the parser actually linked into the editor.
+const web = metadata.resolve.nodes.find(
+  (node) => node.id === metadata.resolve.root,
+);
+const parser = web.deps.find((dep) => dep.name === "coordinode_cypher");
+const crate = metadata.packages.find((pkg) => pkg.id === parser?.pkg);
+if (!crate || crate.name !== "coordinode-cypher")
+  throw Error("Missing parser dependency in the editor build");
+
+const { name, description, license, repository, type, files, exports } =
+  JSON.parse(readFileSync("package.json", "utf8"));
+const output = "web/target/npm";
+for (const file of files) {
+  const destination = join(output, file);
+  mkdirSync(dirname(destination), { recursive: true });
+  copyFileSync(file, destination);
+}
+const manifest = {
+  name,
+  version: crate.version,
+  description,
+  license,
+  repository,
+  type,
+  files,
+  exports,
+};
+writeFileSync(
+  join(output, "package.json"),
+  JSON.stringify(manifest, null, 2) + "\n",
 );

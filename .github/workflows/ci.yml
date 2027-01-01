@@ -31,4 +31,20 @@ jobs:
       - run: cargo package --locked
       - run: npm run setup:wasm
       - run: npm run check
-      - run: npm pack --dry-run
+      - name: Pack and install the editor outside the checkout
+        shell: bash
+        run: |
+          version=$(cargo metadata --locked --no-deps --format-version 1 |
+            jq -er '.packages[] | select(.name == "coordinode-cypher") | .version')
+          npm pack ./web/target/npm --pack-destination web/target
+          archive="web/target/structured-world-coordinode-cypher-$version.tgz"
+          npm install --prefix "$RUNNER_TEMP/consumer" --no-save --ignore-scripts "$PWD/$archive"
+      - name: Run the installed editor
+        working-directory: ${{ runner.temp }}/consumer
+        run: node --input-type=module < "$GITHUB_WORKSPACE/web/consumer.mjs"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: editor
+          path: web/target/structured-world-coordinode-cypher-*.tgz
+          if-no-files-found: error
+          overwrite: true
