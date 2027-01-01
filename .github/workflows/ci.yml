@@ -29,6 +29,6 @@ jobs:
       - run: cargo nextest run --locked
       - run: cargo test --locked --doc
       - run: cargo package --locked
-      - run: cargo install --locked wasm-bindgen-cli --version 0.2.132
+      - run: npm run setup:wasm
       - run: npm run check
       - run: npm pack --dry-run

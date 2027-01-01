@@ -20,6 +20,7 @@
     "./NOTICE": "./dist/NOTICE"
   },
   "scripts": {
+    "setup:wasm": "node web/install-bindgen.mjs",
     "build": "node web/build.mjs",
     "prepack": "npm run build",
     "check": "npm run build && node --test web/*.test.mjs"
