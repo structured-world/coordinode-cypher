@@ -64,11 +64,13 @@ cargo nextest run --locked
 cargo test --locked --doc
 rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
 cargo check --locked --no-default-features --target thumbv7em-none-eabihf
-cargo install --locked wasm-bindgen-cli --version 0.2.132
+npm run setup:wasm
 npm run check
 npm pack --dry-run
 ```
 
+`npm run setup:wasm` installs the CLI matching the web crate's `wasm-bindgen`
+version in `Cargo.lock`. Run it again after updating that dependency.
 The native and web suites consume the same examples in `tests/dialect.tsv`.
 The parser generator is a separate development tool. Consumers compile the
 generated source against the pest runtime.

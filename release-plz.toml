@@ -4,3 +4,17 @@ pr_name = "chore: release v{{ version }}"
 git_tag_name = "v{{ version }}"
 semver_check = true
 semver_check_features = [[], ["default"]]
+
+[changelog]
+body = '''
+
+## [{{ version }}]{% if release_link %}({{ release_link }}){% endif %} - {{ timestamp | date(format="%Y-%m-%d") }}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | upper_first }}
+
+{% for commit in commits -%}
+- {% if commit.scope %}*({{ commit.scope }})* {% endif %}{% if commit.breaking %}[**breaking**] {% endif %}{{ commit.message }}{% if commit.links %} ({% for link in commit.links %}[{{ link.text }}]({{ link.href }}){% if not loop.last %}, {% endif %}{% endfor %}){% endif %}
+{% if commit.breaking and commit.breaking_description and commit.breaking_description != commit.message %}  - {{ commit.breaking_description | trim | split(pat="\n") | join(sep=" ") }}
+{% endif -%}
+{% endfor -%}
+{% endfor %}'''
