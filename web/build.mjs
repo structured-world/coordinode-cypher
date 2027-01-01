@@ -21,11 +21,14 @@ run("cargo", [
   "--locked",
   "--target",
   "wasm32-unknown-unknown",
-  "--release",
+  "--target-dir",
+  "web/target",
+  "--profile",
+  "web",
 ]);
 mkdirSync("dist", { recursive: true });
 run("wasm-bindgen", [
-  "web/target/wasm32-unknown-unknown/release/coordinode_cypher_web.wasm",
+  "web/target/wasm32-unknown-unknown/web/coordinode_cypher_web.wasm",
   "--target",
   "web",
   "--omit-default-module-path",

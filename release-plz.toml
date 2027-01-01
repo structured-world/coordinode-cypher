@@ -1,0 +1,6 @@
+[workspace]
+release_always = false
+pr_name = "chore: release v{{ version }}"
+git_tag_name = "v{{ version }}"
+semver_check = true
+semver_check_features = [[], ["default"]]
