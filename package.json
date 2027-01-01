@@ -1,12 +1,14 @@
 {
   "name": "@structured-world/coordinode-cypher",
-  "version": "0.1.0",
+  "private": true,
   "description": "The CoordiNode Cypher parser and editor services for the web",
   "license": "Apache-2.0",
   "repository": "github:structured-world/coordinode-cypher",
   "type": "module",
   "files": [
-    "dist/",
+    "dist/language.js",
+    "dist/NOTICE",
+    "README.md",
     "NOTICE",
     "LICENSE",
     "web/editor.js",
@@ -22,7 +24,7 @@
   "scripts": {
     "setup:wasm": "node web/install-bindgen.mjs",
     "build": "node web/build.mjs",
-    "prepack": "npm run build",
+    "pack:editor": "npm run build && npm pack ./web/target/npm --pack-destination web/target",
     "check": "npm run build && node --test web/*.test.mjs"
   }
 }

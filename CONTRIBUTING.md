@@ -34,7 +34,7 @@ cargo nextest run --locked
 cargo test --locked --doc
 cargo package --locked
 npm run check
-npm pack --dry-run
+npm run pack:editor
 ```
 
 ## Pull requests
