@@ -92,3 +92,6 @@ pull request checks run on the proposed version.
 
 [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for origin and scope. The web
 package includes dependency notices in `dist/NOTICE`.
+
+Contributions are accepted under the [Structured World Contributor License Agreement](https://sw.foundation/cla).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
