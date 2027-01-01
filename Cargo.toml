@@ -5,7 +5,7 @@ edition = "2024"
 license = "Apache-2.0"
 description = "CoordiNode Cypher grammar, parser, semantic analysis and language tools"
 repository = "https://github.com/structured-world/coordinode-cypher"
-include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+include = ["/src/**", "/tests/**", "/README.md", "/LICENSE", "/NOTICE", "/Cargo.toml"]
 
 [features]
 default = ["std"]
