@@ -1,0 +1,15 @@
+valid	MATCH (n:Return) WHERE n.order = $where RETURN n.order AS label
+valid	CREATE NODE TYPE Return WITH (order: INT)
+valid	CREATE INDEX match ON :Return(order)
+valid	MATCH (return:Team) WITH return AS match RETURN match.name AS order
+valid	CALL db.indexBuilds() YIELD label RETURN label
+valid	RETURN '/*+ vector_consistency("bad") */' AS text
+valid	/*+ vector_consistency('exact') */ MATCH (n) RETURN recordVersion(n)
+valid	MATCH (n) RETURN CASE WHEN n.when THEN n.end END
+valid	SHOW SESSIONS
+semantic	MATCH (n:Team) WITH n AS t RETURN n
+semantic	MATCH (a) RETURN a UNION MATCH (b) RETURN a
+syntax	MATCH (n) RETURN CASE WHEN n.when END
+syntax	CREATE INDEX match ON :Return(
+syntax	MATCH (n) RETURN n.
+syntax	/*+ vector_consistency('bad') */ MATCH (n) RETURN n

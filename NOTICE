@@ -1,0 +1,6 @@
+CoordiNode Cypher
+Copyright 2026 Dmitry Prudnikov
+
+The Cypher grammar, parser, syntax tree, function catalog and semantic analysis
+originate in CoordiNode and are provided here by the copyright holder under
+the Apache License, Version 2.0. This grant does not cover the database engine.

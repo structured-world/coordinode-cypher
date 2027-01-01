@@ -1,0 +1,27 @@
+{
+  "name": "@structured-world/coordinode-cypher",
+  "version": "0.1.0",
+  "description": "The CoordiNode Cypher parser and editor services for the web",
+  "license": "Apache-2.0",
+  "repository": "github:structured-world/coordinode-cypher",
+  "type": "module",
+  "files": [
+    "dist/",
+    "NOTICE",
+    "LICENSE",
+    "web/editor.js",
+    "web/editor.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./web/editor.d.ts",
+      "import": "./web/editor.js"
+    },
+    "./NOTICE": "./dist/NOTICE"
+  },
+  "scripts": {
+    "build": "node web/build.mjs",
+    "prepack": "npm run build",
+    "check": "npm run build && node --test web/*.test.mjs"
+  }
+}

@@ -1,0 +1,79 @@
+# CoordiNode Cypher
+
+A Rust parser and a WebAssembly editor library for the CoordiNode dialect of Cypher.
+Both use the same grammar, typed syntax tree, built-in function catalog and static
+scope analysis. They run locally without a database connection.
+
+## Rust
+
+```sh
+cargo add coordinode-cypher
+```
+
+```rust
+use coordinode_cypher::{analyze, parse};
+
+let query = parse("MATCH (n:Return) RETURN n.order AS label")?;
+assert!(analyze(&query, None).is_empty());
+# Ok::<(), coordinode_cypher::ParseError>(())
+```
+
+Use `cypher::parser::parse_with_syntax` to collect source spans in UTF-8 bytes
+during the same parse. Pass a `cypher::SchemaProvider` to `analyze` for static
+schema checks. Disable default features for targets with only `core` and
+`alloc`. This uses ordered collections in place of the standard hash tables.
+The parser is recursive. Bound input and nesting for the available stack.
+
+## JavaScript and TypeScript
+
+```sh
+npm install @structured-world/coordinode-cypher
+```
+
+```js
+import { check, complete, format } from "@structured-world/coordinode-cypher";
+
+const schema = {
+  labels: [{ name: "Team", properties: ["name"] }],
+  relationships: [],
+};
+const draft = "MATCH (a:Team) WITH a AS t RETURN t.";
+console.log(complete(draft, draft.length, schema).options);
+console.log(check("MATCH (n) RETURN missing").diagnostics);
+console.log(format("match (n) return recordVersion(n)"));
+```
+
+Load the ESM package in a worker. It embeds WebAssembly and requires a policy
+that permits WebAssembly compilation. Offsets count UTF-16 code units.
+Pass the current schema and procedure signatures for property, CALL and YIELD
+completion. The editor limits analysis to 32,768 code units, 32 open delimiters
+and 2,048 tokens. Formatting rejects changes that alter the parsed AST.
+
+The host owns the live catalog, authorization, write classification, planning
+and execution. A successful parse grants no permissions.
+
+## Development
+
+Use stable Rust, cargo-nextest and Node.js 24 or newer. After editing
+`src/cypher/cypher.pest`, regenerate and commit the parser.
+
+```sh
+cargo run --locked --manifest-path tools/pest-codegen/Cargo.toml
+cargo run --locked --manifest-path tools/pest-codegen/Cargo.toml -- --check
+cargo nextest run --locked
+cargo test --locked --doc
+rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
+cargo check --locked --no-default-features --target thumbv7em-none-eabihf
+cargo install --locked wasm-bindgen-cli --version 0.2.130
+npm run check
+npm pack --dry-run
+```
+
+The native and web suites consume the same examples in `tests/dialect.tsv`.
+The parser generator is a separate development tool. Consumers compile the
+generated source against the pest runtime.
+
+## License
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE) for origin and scope. The web
+package includes dependency notices in `dist/NOTICE`.

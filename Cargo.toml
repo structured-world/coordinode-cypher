@@ -1,0 +1,20 @@
+[package]
+name = "coordinode-cypher"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "CoordiNode Cypher grammar, parser, semantic analysis and language tools"
+repository = "https://github.com/structured-world/coordinode-cypher"
+include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+
+[features]
+default = ["std"]
+std = ["serde/std", "thiserror/std", "pest/memchr"]
+
+[dependencies]
+pest = { version = "2.9.7", default-features = false }
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
+thiserror = { version = "2", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
