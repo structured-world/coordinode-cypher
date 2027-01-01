@@ -64,7 +64,7 @@ cargo nextest run --locked
 cargo test --locked --doc
 rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
 cargo check --locked --no-default-features --target thumbv7em-none-eabihf
-cargo install --locked wasm-bindgen-cli --version 0.2.130
+cargo install --locked wasm-bindgen-cli --version 0.2.132
 npm run check
 npm pack --dry-run
 ```
@@ -72,6 +72,19 @@ npm pack --dry-run
 The native and web suites consume the same examples in `tests/dialect.tsv`.
 The parser generator is a separate development tool. Consumers compile the
 generated source against the pest runtime.
+
+## Rust releases
+
+On main, CI checks the native parser, the alloc-only build and the web
+package. Release-plz prepares a pull request with the version, shared Cargo
+lockfile and changelog. Review the API changes and merge that PR to publish
+the tested merge commit to crates.io and create the corresponding GitHub
+release and `v` tag. To retry a failed publication, rerun the original job.
+
+The crates.io trusted publisher uses `release-plz.yml` and the GitHub
+environment `release` restricted to main. Only the publish job requests
+an OIDC identity. The release PR uses the repository's GitHub App so
+pull request checks run on the proposed version.
 
 ## License
 

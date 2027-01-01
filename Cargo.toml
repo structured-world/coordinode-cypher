@@ -1,3 +1,16 @@
+[workspace]
+members = ["web"]
+default-members = ["."]
+exclude = ["tools/pest-codegen"]
+resolver = "3"
+
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = true
+strip = "debuginfo"
+panic = "abort"
+
 [package]
 name = "coordinode-cypher"
 version = "0.1.0"
