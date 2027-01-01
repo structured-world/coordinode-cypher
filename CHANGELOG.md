@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/structured-world/coordinode-cypher/compare/v0.1.1...v0.1.2) - 2027-01-01
+
+### Other
+
+- release Rust and npm packages together ([#11](https://github.com/structured-world/coordinode-cypher/pull/11))
+- link release notes and match wasm tools ([#8](https://github.com/structured-world/coordinode-cypher/pull/8))
+- guide contributions and dependency updates ([#6](https://github.com/structured-world/coordinode-cypher/pull/6))
+
 ## [0.1.1](https://github.com/structured-world/coordinode-cypher/compare/v0.1.0...v0.1.1) - 2027-01-01
 
 ### Other
