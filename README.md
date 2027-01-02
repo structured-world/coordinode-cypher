@@ -98,6 +98,11 @@ the failed npm job from the original run to reuse its archive. An existing npm
 version counts as complete only if the archive integrity matches. Investigate
 any mismatch before preparing a new release.
 
+## Funding
+
+[Donate to Structured World](https://sw.foundation/donate?repo=structured-world%2Fcoordinode-cypher)
+to support open source development.
+
 ## License
 
 [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for origin and scope. The web
