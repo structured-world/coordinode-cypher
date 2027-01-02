@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3](https://github.com/structured-world/coordinode-cypher/compare/v0.1.2...v0.1.3) - 2027-01-02
+
+### Other
+
+- link to Structured World donations ([#12](https://github.com/structured-world/coordinode-cypher/pull/12))
+
 ## [0.1.2](https://github.com/structured-world/coordinode-cypher/compare/v0.1.1...v0.1.2) - 2027-01-01
 
 ### Other
